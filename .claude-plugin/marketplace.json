@@ -1,0 +1,5 @@
+{
+  "name": "difficulty-router",
+  "owner": { "name": "Gafty19" },
+  "plugins": [{ "name": "difficulty-router", "source": "./" }]
+}
