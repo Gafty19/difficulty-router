@@ -1,7 +1,34 @@
 {
   "name": "difficulty-router",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "author": { "name": "Gafty19" },
-  "description": "Clasifica cada petición por dificultad y la envía a Haiku 5.5, Sonnet 5.5 u Opus 5.5."
+  "description": "Clasifica cada petición por dificultad y la envía a Haiku, Sonnet u Opus, o a combos de OmniRoute si Claude Code pasa por ese gateway.",
+  "userConfig": {
+    "backend": {
+      "type": "string",
+      "title": "Destino",
+      "description": "auto: OmniRoute si ANTHROPIC_BASE_URL apunta a él (puerto 20128 o 'omniroute'); anthropic: modelos Claude; omniroute: combos de OmniRoute.",
+      "options": ["auto", "anthropic", "omniroute"],
+      "default": "auto"
+    },
+    "omnirouteSencilla": {
+      "type": "string",
+      "title": "OmniRoute: modelo para peticiones sencillas",
+      "description": "Modelo o combo de OmniRoute para el nivel SENCILLA.",
+      "default": "auto/fast"
+    },
+    "omnirouteIntermedia": {
+      "type": "string",
+      "title": "OmniRoute: modelo para peticiones intermedias",
+      "description": "Modelo o combo de OmniRoute para el nivel INTERMEDIA.",
+      "default": "auto/coding"
+    },
+    "omnirouteCompleja": {
+      "type": "string",
+      "title": "OmniRoute: modelo para peticiones complejas",
+      "description": "Modelo o combo de OmniRoute para el nivel COMPLEJA.",
+      "default": "auto/smart"
+    }
+  }
 }
