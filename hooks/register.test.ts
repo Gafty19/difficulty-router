@@ -1,11 +1,13 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-const answer = (on: any, word: string) => {
-  on('model.complete', () => ({ value: { isAnswered: true, text: word, usage: { input_tokens: 1, output_tokens: 1 } } }))
+const LARGA = 'diseña la arquitectura del módulo de pagos con colas, reintentos y auditoría'
+
+const answer = (on: any, word: string, calls = { n: 0 }) => {
+  on('model.complete', () => { calls.n++; return { value: { isAnswered: true, text: word, usage: { input_tokens: 1, output_tokens: 1 } } } })
   on('ui.status', () => ({ value: undefined }))
 }
 
-const stepModel = async ($: any, on: any) => {
+const stepModel = async ($: any, on: any, texts = [LARGA]) => {
   let seen = ''
   on('session.start', (_: any, e: any) => e)
   on('prompt.submit', (_: any, e: any) => ({ text: e.text }))
@@ -14,7 +16,7 @@ const stepModel = async ($: any, on: any) => {
     return { turnId: e.turnId, index: e.index, text: '', answer: '', toolUses: [] }
   })
   await $.session.start({ source: 'startup', cwd: '/tmp' })
-  await $.prompt.submit({ text: 'diseña la arquitectura' })
+  for (const text of texts) await $.prompt.submit({ text })
   const s = $.turn.step({ turnId: 't', index: 0, model: 'sonnet', messageCount: 1 })
   for await (const _ of s) {}
   return seen
@@ -42,4 +44,12 @@ test('backend omniroute con combo propio', { options: { backend: 'omniroute', om
   mock.env(on, {})
   answer(on, 'INTERMEDIA')
   expect(await stepModel($, on)).toBe('mi-combo')
+})
+
+test('una respuesta corta conserva el nivel y no reclasifica', async ($, on) => {
+  mock.env(on, {})
+  const calls = { n: 0 }
+  answer(on, 'COMPLEJA', calls)
+  expect(await stepModel($, on, [LARGA, 'Sí, aplícalos'])).toBe('claude-opus-5-5')
+  expect(calls.n).toBe(1)
 })

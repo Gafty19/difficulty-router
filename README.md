@@ -6,7 +6,7 @@ Mod para Claude Code que clasifica cada petición por dificultad y la envía al 
 - **Intermedia** → Sonnet 5.5 (`claude-sonnet-5-5`)
 - **Compleja** → Opus 5.5 (`claude-opus-5-5`)
 
-La clasificación la hace Haiku 5.5 con una respuesta corta antes de cada turno. Si tiene dudas entre dos niveles, elige el más alto. Los subagentes conservan su modelo, y los comandos barra no se clasifican. La barra de estado muestra el modelo elegido.
+La clasificación la hace Haiku 5.5 con una respuesta corta antes de cada turno. Si duda, elige Sonnet: Opus solo para lo claramente complejo. Las respuestas cortas (8 palabras o menos, como «sí, hazlo») siguen con el modelo de la petición anterior sin volver a clasificar, y al clasificador solo le llegan los primeros 1500 caracteres. Los subagentes conservan su modelo, y los comandos barra no se clasifican. La barra de estado muestra el modelo elegido.
 
 ## Instalación
 

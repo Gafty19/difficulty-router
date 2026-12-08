@@ -1,6 +1,6 @@
 {
   "name": "difficulty-router",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "author": { "name": "Gafty19" },
   "description": "Clasifica cada petición por dificultad y la envía a Haiku, Sonnet u Opus, o a combos de OmniRoute si Claude Code pasa por ese gateway.",
