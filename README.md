@@ -19,3 +19,7 @@ Requiere Claude Code v2.1.287 o posterior.
 ## Uso
 
 No hay que configurar nada. Escribe tus peticiones con normalidad.
+
+## Licencia
+
+MIT. Quien copie, modifique o redistribuya la mod debe conservar el aviso de copyright «Gafty19» y el texto de la licencia (ver `LICENSE`).

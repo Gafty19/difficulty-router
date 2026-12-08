@@ -1,5 +1,7 @@
 {
   "name": "difficulty-router",
   "version": "0.1.0",
+  "license": "MIT",
+  "author": { "name": "Gafty19" },
   "description": "Clasifica cada petición por dificultad y la envía a Haiku 5.5, Sonnet 5.5 u Opus 5.5."
 }
