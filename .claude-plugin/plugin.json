@@ -8,9 +8,9 @@
     "backend": {
       "type": "string",
       "title": "Destino",
-      "description": "auto: OmniRoute si ANTHROPIC_BASE_URL apunta a él (puerto 20128 o 'omniroute'); anthropic: modelos Claude; omniroute: combos de OmniRoute.",
+      "description": "anthropic (por defecto): modelos Claude; omniroute: combos de OmniRoute; auto: OmniRoute si ANTHROPIC_BASE_URL apunta a él (puerto 20128 o 'omniroute').",
       "options": ["auto", "anthropic", "omniroute"],
-      "default": "auto"
+      "default": "anthropic"
     },
     "omnirouteSencilla": {
       "type": "string",

@@ -20,10 +20,16 @@ const stepModel = async ($: any, on: any) => {
   return seen
 }
 
-test('con ANTHROPIC_BASE_URL de OmniRoute usa sus combos', async ($, on) => {
+test('con ANTHROPIC_BASE_URL de OmniRoute y destino auto usa sus combos', { options: { backend: 'auto' } }, async ($, on) => {
   mock.env(on, { ANTHROPIC_BASE_URL: 'http://localhost:20128/v1' })
   answer(on, 'COMPLEJA')
   expect(await stepModel($, on)).toBe('auto/smart')
+})
+
+test('por defecto no usa OmniRoute aunque la URL apunte a él', async ($, on) => {
+  mock.env(on, { ANTHROPIC_BASE_URL: 'http://localhost:20128/v1' })
+  answer(on, 'COMPLEJA')
+  expect(await stepModel($, on)).toBe('claude-opus-5-5')
 })
 
 test('sin OmniRoute usa los modelos Claude', async ($, on) => {

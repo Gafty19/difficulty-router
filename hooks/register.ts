@@ -39,7 +39,7 @@ export const register: Register = (on, options) => {
     intermedia: String(options.omnirouteIntermedia ?? 'auto/coding'),
     compleja: String(options.omnirouteCompleja ?? 'auto/smart'),
   }
-  const backend = String(options.backend ?? 'auto')
+  const backend = String(options.backend ?? 'anthropic')
 
   on('session.start', async ($, e, next) => {
     const useOmni =
